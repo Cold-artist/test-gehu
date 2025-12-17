@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>GEHU Bhimtal — Immersive AI Desk</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root{
+      --ink:#0e1a2b;
+      --ink-soft:#122238;
+      --accent:#1e88e5;
+      --accent-2:#29b6f6;
+      --amber:#f6c343;
+      --muted:#8da2c0;
+      --card:rgba(17,31,52,0.92);
+    }
+    *{box-sizing:border-box;}
+    body{
+      margin:0;
+      font-family:'Poppins',sans-serif;
+      min-height:100vh;
+      background:
+        radial-gradient(60% 60% at 20% 20%,rgba(41,182,246,0.18),transparent 55%),
+        radial-gradient(50% 50% at 85% 0%,rgba(30,136,229,0.22),transparent 50%),
+        linear-gradient(145deg,#0a1424 0%,#0f1d30 40%,#0d1a2e 100%);
+      color:#e8f1ff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:22px;
+      overflow:hidden;
+    }
+    .orb{
+      position:absolute;width:240px;height:240px;border-radius:50%;
+      background:radial-gradient(circle at 30% 30%,rgba(255,255,255,0.82),rgba(30,136,229,0.18));
+      filter:blur(26px);opacity:0.8;z-index:0;
+      animation:drift 10s ease-in-out infinite alternate;
+    }
+    .orb.one{top:-60px;left:-40px;}
+    .orb.two{bottom:-80px;right:30px;animation-duration:12s;}
+    @keyframes drift{from{transform:translateY(0);}to{transform:translateY(16px);}}
+    .layout{
+      position:relative;
+      width:100%;
+      max-width:1200px;
+      display:grid;
+      grid-template-columns:340px 1fr;
+      gap:18px;
+      z-index:2;
+    }
+    @media(max-width:980px){.layout{grid-template-columns:1fr;}}
+    .panel{
+      background:var(--card);
+      border:1px solid rgba(255,255,255,0.06);
+      border-radius:20px;
+      box-shadow:0 18px 60px rgba(0,0,0,0.32);
+      backdrop-filter:blur(10px);
+    }
+    .sidebar{padding:18px;}
+    .brand{
+      display:flex;align-items:center;gap:12px;margin-bottom:12px;
+    }
+    .logo{
+      width:54px;height:54px;border-radius:14px;
+      background:conic-gradient(from 200deg,#1e88e5,#29b6f6,#3dd5f3,#1e88e5);
+      color:white;font-weight:800;font-size:22px;
+      display:flex;align-items:center;justify-content:center;
+      box-shadow:0 12px 30px rgba(0,0,0,0.32);
+      animation:float 4s ease-in-out infinite;
+    }
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+    h1{margin:0;font-size:18px;color:#e9f1ff;}
+    .sub{margin:4px 0 0;font-size:13px;color:var(--muted);}
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 12px;
+      border-radius:12px;
+      background:rgba(30,136,229,0.14);
+      color:#d9e8ff;
+      font-weight:600;
+      border:1px solid rgba(255,255,255,0.08);
+      box-shadow:0 10px 24px rgba(0,0,0,0.22);
+      margin-bottom:12px;
+    }
+    .callout{
+      background:linear-gradient(135deg,rgba(30,136,229,0.12),rgba(16,30,50,0.9));
+      border:1px solid rgba(255,255,255,0.06);
+      border-radius:14px;
+      padding:14px;
+      font-size:13px;
+      color:#d9e7fa;
+      margin-bottom:12px;
+      box-shadow:0 12px 28px rgba(0,0,0,0.25);
+    }
+    .prompts{
+      display:flex;flex-wrap:wrap;gap:10px;
+      margin:10px 0;
+    }
+    .prompt{
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.12);
+      color:#dce9fb;
+      padding:10px 12px;
+      border-radius:10px;
+      font-size:13px;
+      cursor:pointer;
+      transition:all 0.25s ease;
+      box-shadow:0 10px 22px rgba(0,0,0,0.18);
+    }
+    .prompt:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,0.22);}
+    .list{margin:12px 0;font-size:13px;color:#c5d2e6;}
+    .list p{margin:6px 0;}
+    .highlight{
+      background:rgba(246,195,67,0.12);
+      color:#ffd57a;
+      padding:6px 10px;
+      border-radius:10px;
+      display:inline-flex;align-items:center;gap:8px;
+      margin-top:8px;
+      border:1px solid rgba(246,195,67,0.32);
+    }
+    .chat{
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      height:76vh;
+      min-height:540px;
+    }
+    .chat-header{
+      display:flex;align-items:center;justify-content:space-between;
+      margin-bottom:10px;
+    }
+    .chat-title{display:flex;align-items:center;gap:12px;}
+    .avatar{
+      width:42px;height:42px;border-radius:12px;
+      background:linear-gradient(145deg,var(--purple-1),var(--purple-3));
+      color:white;font-weight:700;font-size:16px;
+      display:flex;align-items:center;justify-content:center;
+      box-shadow:0 10px 24px rgba(106,27,154,0.2);
+    }
+    .chat-title h2{margin:0;font-size:16px;color:var(--purple-1);}
+    .chat-sub{font-size:12px;color:var(--muted);}
+    .dot{
+      width:9px;height:9px;border-radius:50%;
+      background:#4ade80;
+      box-shadow:0 0 0 8px rgba(74,222,128,0.2);
+      margin-right:6px;
+    }
+    #chatbox{
+      flex:1;
+      overflow:auto;
+      border-radius:14px;
+      padding:14px;
+      background:linear-gradient(180deg,rgba(17,31,52,0.85),#0f1d30);
+      border:1px solid rgba(255,255,255,0.05);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+    .msg{
+      max-width:78%;
+      padding:12px;
+      border-radius:12px;
+      margin:6px 0;
+      line-height:1.55;
+      font-size:14px;
+      animation:fadeIn 0.4s ease;
+      box-shadow:0 10px 24px rgba(0,0,0,0.22);
+    }
+    .bot{background:rgba(30,136,229,0.08);color:#deebff;border:1px solid rgba(30,136,229,0.18);}
+    .user{background:rgba(41,182,246,0.14);color:#e9f4ff;margin-left:auto;border:1px solid rgba(41,182,246,0.18);}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+    .typing{
+      display:inline-flex;align-items:center;gap:4px;
+      padding:10px 12px;
+      background:rgba(30,136,229,0.08);
+      border-radius:12px;
+      margin:6px 0;
+      border:1px solid rgba(30,136,229,0.14);
+      width:74px;
+    }
+    .dotty{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:blink 1s infinite;}
+    .dotty:nth-child(2){animation-delay:0.15s;}
+    .dotty:nth-child(3){animation-delay:0.3s;}
+    @keyframes blink{0%,80%{opacity:0.3;}40%{opacity:1;}}
+    .input-area{
+      display:flex;align-items:center;gap:10px;
+      margin-top:12px;
+    }
+    #userInput{
+      flex:1;
+      padding:12px 14px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.08);
+      font-size:14px;
+      outline:none;
+      box-shadow:0 8px 16px rgba(0,0,0,0.18);
+      transition:border 0.2s ease,box-shadow 0.2s ease;
+    }
+    #userInput:focus{border-color:rgba(30,136,229,0.5);box-shadow:0 12px 26px rgba(30,136,229,0.18);}
+    .send-btn{
+      background:linear-gradient(135deg,#1e88e5,#29b6f6);
+      color:#fefefe;
+      padding:12px 16px;
+      border-radius:12px;
+      border:none;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow:0 10px 22px rgba(0,0,0,0.25);
+      transition:transform 0.2s ease,box-shadow 0.2s ease;
+      display:inline-flex;align-items:center;gap:8px;
+    }
+    .send-btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,0.32);}
+    .footer{margin-top:12px;font-size:12px;color:var(--muted);text-align:center;}
+    /* Page transition */
+    .page-transition{
+      position:fixed;inset:0;
+      background:#0a1424;
+      z-index:6;
+      pointer-events:none;
+      transform:translateY(-100%);
+      animation:slideIn 0.7s ease forwards;
+    }
+    @keyframes slideIn{from{transform:translateY(-100%);}to{transform:translateY(100%);}}
+    .fade-out{animation:fadeOut 0.45s ease forwards;}
+    @keyframes fadeOut{to{opacity:0;transform:translateY(6px);}}
+  </style>
+</head>
+<body>
+  <div class="page-transition" aria-hidden="true"></div>
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+  <div class="layout">
+    <div class="panel sidebar">
+      <div class="brand">
+        <div class="logo"><i class="fas fa-university"></i></div>
+        <div>
+          <h1>GEHU Bhimtal • AI Concierge</h1>
+          <div class="sub">Graphic Era Hill University, Bhimtal Campus</div>
+        </div>
+      </div>
+      <div class="badge"><i class="fas fa-bolt"></i> Live answers in seconds</div>
+      <div class="callout">
+        Ask about admissions, buses (Haldwani/Kathgodam/Ramnagar/Nainital), hostels (₹40k–60k/yr incl. meals), fees, courses, labs, events, placements, or campus life.
+      </div>
+      <div class="prompts">
+        <button class="prompt" data-text="What B.Tech specializations are offered and their yearly fees?">B.Tech + fees</button>
+        <button class="prompt" data-text="Tell me Bhimtal campus bus timings from Haldwani and Kathgodam.">Bus timings</button>
+        <button class="prompt" data-text="Are hostels available for first-year students? Costs?">Hostel info</button>
+        <button class="prompt" data-text="How do I apply for MBA at GEHU Bhimtal?">MBA admission</button>
+        <button class="prompt" data-text="Whom do I contact for fee payment or scholarship queries?">Accounts/Scholarships</button>
+      </div>
+      <div class="list">
+        <p><strong>Programs:</strong> B.Tech (CSE/ECE/ME/CE), M.Tech, MBA, MCA, BBA, BCA, B.Sc, M.Sc, B.Com, M.Com</p>
+        <p><strong>Key fees:</strong> B.Tech ₹2,50,000/yr • M.Tech ₹3,00,000/yr • MBA ₹2,00,000/yr • MCA ₹1,50,000/yr • BBA ₹1,00,000/yr • BCA ₹1,20,000/yr</p>
+        <p><strong>Hours:</strong> 7:00 AM – 8:00 PM campus services</p>
+        <p><strong>Contact:</strong> admissions@gehu.ac.in • +91 135 264 2727</p>
+      </div>
+      <div class="highlight"><i class="fas fa-calendar-check"></i> Merit-based admissions; entrance for select programs</div>
+    </div>
+
+    <div class="panel chat">
+      <div class="chat-header">
+        <div class="chat-title">
+          <div class="avatar">GE</div>
+          <div>
+            <h2>GEHU Bhimtal AI</h2>
+            <div class="chat-sub">Admissions • Transport • Hostels • Fees • Campus life</div>
+          </div>
+        </div>
+        <div class="chat-sub" style="display:flex;align-items:center;">
+          <span class="dot"></span>Online
+        </div>
+      </div>
+
+      <div id="chatbox">
+        <div class="msg bot"><strong>Bot:</strong> Hello 👋 I’m your Graphic Era Bhimtal AI concierge. What would you like to know?</div>
+      </div>
+
+      <div class="input-area">
+        <input id="userInput" type="text" placeholder="Type your GEHU Bhimtal question..." />
+        <button class="send-btn" id="send"><i class="fas fa-paper-plane"></i> Send</button>
+      </div>
+      <div class="footer">Crafted for Graphic Era Hill University, Bhimtal • Always learning to answer faster</div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script>
+    $(function() {
+      const $chat = $("#chatbox");
+      const $input = $("#userInput");
+      const $send = $("#send");
+      let typingEl = null;
+
+      function scrollDown(){$chat.scrollTop($chat[0].scrollHeight);}
+      function addTyping(){
+        if(typingEl) return;
+        typingEl = $('<div class="typing"><span class="dotty"></span><span class="dotty"></span><span class="dotty"></span></div>');
+        $chat.append(typingEl);
+        scrollDown();
+      }
+      function removeTyping(){ if(typingEl){ typingEl.remove(); typingEl=null; } }
+      function appendMsg(role,text){
+        const cls = role === "user" ? "user" : "bot";
+        $chat.append("<div class='msg "+cls+"'><strong>"+(role==="user"?"You":"Bot")+":</strong> "+text+"</div>");
+        scrollDown();
+      }
+      function sendMessage(){
+        const userMsg = $input.val().trim();
+        if(!userMsg) return;
+        appendMsg("user", userMsg);
+        $input.val("");
+        addTyping();
+        $send.prop("disabled", true);
+
+        $.post("/get",{msg:userMsg}).done(function(data){
+          removeTyping();
+          appendMsg("bot", data.reply || "I’m here! Please try again.");
+        }).fail(function(){
+          removeTyping();
+          appendMsg("bot","⚠️ I couldn’t reach the service. Please try again in a moment.");
+        }).always(function(){
+          $send.prop("disabled", false);
+          $input.focus();
+        });
+      }
+
+      $send.on("click", sendMessage);
+      $input.on("keypress", function(e){ if(e.which===13){ e.preventDefault(); sendMessage(); } });
+      $(".prompt").on("click", function(){ $input.val($(this).data("text")); sendMessage(); });
+      // Smooth fade when navigating back (if any nav links are added)
+      $("a").on("click", function(e){
+        const href = $(this).attr("href");
+        if(!href || href.startsWith("#") || href.startsWith("http")) return;
+        e.preventDefault();
+        $("body").addClass("fade-out");
+        setTimeout(()=>{ window.location.href = href; },380);
+      });
+    });
+  </script>
+</body>
+</html>
+

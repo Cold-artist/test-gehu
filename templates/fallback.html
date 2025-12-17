@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>GEHU Bhimtal — AI Helpdesk (Offline)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#0e1a2b; --muted:#8da2c0; --accent:#1e88e5; --card:#111f34;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{
+      font-family:'Poppins',sans-serif;
+      background:linear-gradient(145deg,#0a1424,#0f1d30);
+      color:#e8f1ff;
+      min-height:100vh;
+      display:flex;align-items:center;justify-content:center;
+      padding:24px; 
+    }
+    .panel{
+      max-width:520px;width:100%;
+      background:var(--card);
+      border:1px solid rgba(255,255,255,0.06);
+      border-radius:18px;
+      padding:24px;
+      box-shadow:0 18px 60px rgba(0,0,0,0.32);
+      text-align:center;
+    }
+    h1{font-size:22px;margin-bottom:8px;color:#eaf2ff;}
+    p{color:var(--muted);line-height:1.6;margin:10px 0;}
+    .cta{
+      margin-top:16px;
+      display:inline-block;
+      background:linear-gradient(135deg,#1e88e5,#29b6f6);
+      color:white;
+      padding:12px 18px;
+      border-radius:12px;
+      text-decoration:none;
+      font-weight:700;
+      box-shadow:0 10px 22px rgba(0,0,0,0.25);
+    }
+    .tips{margin-top:14px;text-align:left;font-size:14px;color:#c5d2e6;}
+    .tips li{margin:6px 0;}
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <h1>AI Helpdesk is temporarily offline</h1>
+    <p>We couldn’t reach the AI service right now. Please try again in a moment.</p>
+    <p>Meanwhile, you can reach the admissions desk at <strong>+91 135 264 2727</strong> or <strong>admissions@gehu.ac.in</strong>.</p>
+    <a class="cta" href="/">Back to Home</a>
+    <ul class="tips">
+      <li>Check your internet connection.</li>
+      <li>Verify the OpenRouter API key/server status.</li>
+      <li>Reload this page after a short wait.</li>
+    </ul>
+  </div>
+</body>
+</html>
